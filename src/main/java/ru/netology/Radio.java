@@ -2,8 +2,8 @@ package ru.netology;
 
 public class Radio {
 
-    public int radioStation = 0;
-    public int volumeSound;
+    private int radioStation;
+    private int volumeSound;
 
     public int getRadioStation() {
         return radioStation;
@@ -24,16 +24,24 @@ public class Radio {
     }
 
 
-    public void nextStation(int newRadioStation) {
-        if (newRadioStation > 9) {
+    public void nextStation() {
+        int station = getRadioStation();
+        int newRadioStation;
+        if (station == 9) {
             newRadioStation = 0;
+        } else {
+            newRadioStation = station + 1;
         }
         setRadioStation(newRadioStation);
     }
 
-    public void prevStation(int newRadioStation) {
-        if (newRadioStation < 0) {
+    public void prevStation() {
+        int station = getRadioStation();
+        int newRadioStation;
+        if (station == 0) {
             newRadioStation = 9;
+        } else {
+            newRadioStation = station - 1;
         }
         setRadioStation(newRadioStation);
     }
@@ -49,31 +57,35 @@ public class Radio {
         volumeSound = newVolumeSound;
     }
 
-    public void setIncreaseVolume(int newVolumeSound) {
-        if (newVolumeSound < 100) {
-            newVolumeSound = volumeSound + 1;
-        } else {
+    public void setIncreaseVolume() {
+        int volume = getVolumeSound();
+        int newVolumeSound;
+        if (volume == 100) {
             newVolumeSound = 100;
-        }
-        setVolumeSound(newVolumeSound);
-    }
-
-    public void setReduceVolume(int newVolumeSound) {
-        if (newVolumeSound > 0) {
-           newVolumeSound = volumeSound - 1;
         } else {
-            newVolumeSound = 0;
+            newVolumeSound = volume + 1;
         }
         setVolumeSound(newVolumeSound);
     }
 
-    public int setToMaxVolume() {
+    public void setReduceVolume() {
+        int volume = getVolumeSound();
+        int newVolumeSound;
+        if (volume == 0) {
+            newVolumeSound = 0;
+        } else {
+            newVolumeSound = volume - 1;
+        }
+        setVolumeSound(newVolumeSound);
+    }
+
+    public int getToMaxVolume() {
         int maxV = 100;
         return maxV;
     }
-    public int setToMinVolume() {
+
+    public int getToMinVolume() {
         int minV = 0;
         return minV;
     }
-
 }
