@@ -2,6 +2,18 @@ package ru.netology;
 
 public class Radio {
 
+    private int numberOfStations = 10;
+    private int maxRadioStation = numberOfStations - 1;
+    private int maxV = 100;
+
+
+    public Radio (int number) {
+        numberOfStations = number;
+        maxRadioStation = numberOfStations - 1;
+    }
+    public Radio () {}
+
+
     private int radioStation;
     private int volumeSound;
 
@@ -13,8 +25,21 @@ public class Radio {
         return volumeSound;
     }
 
+    public int getMaxRadioStation() {
+        return maxRadioStation;
+    }
+
+    public int getToMaxVolume() {
+       return maxV;
+    }
+
+    public int getToMinVolume() {
+        int minV = 0;
+        return minV;
+    }
+
     public void setRadioStation(int newRadioStation) {
-        if (newRadioStation > 9) {
+        if (newRadioStation > maxRadioStation) {
             return;
         }
         if (newRadioStation < 0) {
@@ -27,7 +52,7 @@ public class Radio {
     public void nextStation() {
         int station = getRadioStation();
         int newRadioStation;
-        if (station == 9) {
+        if (station == maxRadioStation) {
             newRadioStation = 0;
         } else {
             newRadioStation = station + 1;
@@ -39,7 +64,7 @@ public class Radio {
         int station = getRadioStation();
         int newRadioStation;
         if (station == 0) {
-            newRadioStation = 9;
+            newRadioStation = maxRadioStation;
         } else {
             newRadioStation = station - 1;
         }
@@ -79,13 +104,4 @@ public class Radio {
         setVolumeSound(newVolumeSound);
     }
 
-    public int getToMaxVolume() {
-        int maxV = 100;
-        return maxV;
-    }
-
-    public int getToMinVolume() {
-        int minV = 0;
-        return minV;
-    }
-}
+ }

@@ -63,13 +63,24 @@ public class RadioTest {
         Assertions.assertEquals(expected, actual);
     }
 
+    Radio relax = new Radio();
+    int max = relax.getMaxRadioStation();
+
+
+    @Test
+    public void numberSt() {
+        Radio relax = new Radio(20);
+        int expected = 19;
+        Assertions.assertEquals(expected, relax.getMaxRadioStation());
+    }
+
+
     @Test
     public void nextFull() {
-        Radio relax = new Radio();
         int expected;
         int a = relax.getRadioStation();
         relax.nextStation();
-        if (a < 9) {
+        if (a < max) {
             expected = a + 1;
             //relax.setRadioStation(a + 1);
         } else {
@@ -82,7 +93,7 @@ public class RadioTest {
     @Test
     public void nextOver() {
         Radio relax = new Radio();
-        relax.setRadioStation(9);
+        relax.setRadioStation(max);
         relax.nextStation();
         int expected = 0;
         int actual = relax.getRadioStation();
@@ -98,7 +109,7 @@ public class RadioTest {
         if (b > 0) {
             expected = b - 1;
         } else {
-            expected = 9;
+            expected = max;
         }
         int actual = relax.getRadioStation();
         Assertions.assertEquals(expected, actual);
@@ -119,11 +130,12 @@ public class RadioTest {
         Radio relax = new Radio();
         int expected;
         int a = relax.getVolumeSound();
+        int maX = relax.getToMaxVolume();
         relax.setIncreaseVolume();
-        if (a < 100) {
+        if (a < maX) {
             expected = a + 1;
         } else {
-            expected = 100;
+            expected = maX;
         }
         int actual = relax.getVolumeSound();
         Assertions.assertEquals(expected, actual);
@@ -132,9 +144,10 @@ public class RadioTest {
     @Test
     public void volumeOver() {
         Radio relax = new Radio();
-        relax.setVolumeSound(100);
+        int maX = relax.getToMaxVolume();
+        relax.setVolumeSound(maX);
         relax.setIncreaseVolume();
-        int expected = 100;
+        int expected = maX;
         int actual = relax.getVolumeSound();
         Assertions.assertEquals(expected, actual);
     }
